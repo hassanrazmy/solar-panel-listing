@@ -1,0 +1,564 @@
+/**
+ * Solar Panel Listings - Frontend Styles
+ * 
+ * @package Solar_Panel_Listings
+ * @version 1.0.0
+ */
+
+/* ============================================
+   CSS Variables
+   ============================================ */
+:root {
+    --spl-primary-color: #2563eb;
+    --spl-primary-hover: #1d4ed8;
+    --spl-secondary-color: #64748b;
+    --spl-background: #ffffff;
+    --spl-card-bg: #ffffff;
+    --spl-border-color: #e2e8f0;
+    --spl-text-primary: #1e293b;
+    --spl-text-secondary: #64748b;
+    --spl-success: #10b981;
+    --spl-warning: #f59e0b;
+    --spl-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --spl-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --spl-radius: 8px;
+    --spl-transition: all 0.3s ease;
+}
+
+/* ============================================
+   Reset & Base Styles
+   ============================================ */
+.spl-listing-container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    box-sizing: border-box;
+}
+
+.spl-listing-container *,
+.spl-listing-container *::before,
+.spl-listing-container *::after {
+    box-sizing: inherit;
+}
+
+/* ============================================
+   Grid View Layout
+   ============================================ */
+.spl-view-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+@media (max-width: 768px) {
+    .spl-view-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .spl-view-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+/* ============================================
+   List View Layout
+   ============================================ */
+.spl-view-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .spl-view-list {
+        gap: 1rem;
+    }
+}
+
+/* ============================================
+   Panel Card Styles
+   ============================================ */
+.spl-panel-card {
+    background: var(--spl-card-bg);
+    border: 1px solid var(--spl-border-color);
+    border-radius: var(--spl-radius);
+    overflow: hidden;
+    transition: var(--spl-transition);
+    box-shadow: var(--spl-shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+.spl-view-list .spl-panel-card {
+    flex-direction: row;
+    align-items: stretch;
+}
+
+@media (max-width: 768px) {
+    .spl-view-list .spl-panel-card {
+        flex-direction: column;
+    }
+}
+
+.spl-panel-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--spl-shadow-lg);
+}
+
+/* Thumbnail */
+.spl-panel-thumbnail {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.spl-view-grid .spl-panel-thumbnail {
+    aspect-ratio: 16 / 10;
+}
+
+.spl-view-list .spl-panel-thumbnail {
+    width: 280px;
+    flex-shrink: 0;
+    aspect-ratio: 4 / 3;
+}
+
+@media (max-width: 768px) {
+    .spl-view-list .spl-panel-thumbnail {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+    }
+}
+
+.spl-panel-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.spl-panel-card:hover .spl-panel-thumbnail img {
+    transform: scale(1.05);
+}
+
+/* Content */
+.spl-panel-content {
+    padding: 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Title */
+.spl-panel-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.spl-panel-title a {
+    color: var(--spl-text-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.spl-panel-title a:hover {
+    color: var(--spl-primary-color);
+}
+
+/* Meta Info */
+.spl-panel-power,
+.spl-panel-grade {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--spl-text-secondary);
+    display: flex;
+    gap: 0.5rem;
+}
+
+.spl-label {
+    font-weight: 600;
+    color: var(--spl-text-primary);
+}
+
+.spl-value {
+    color: var(--spl-text-secondary);
+}
+
+/* Link Button */
+.spl-panel-link {
+    display: inline-block;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--spl-primary-color);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: var(--spl-radius);
+    font-weight: 500;
+    text-align: center;
+    transition: background-color 0.2s ease;
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+.spl-panel-link:hover {
+    background-color: var(--spl-primary-hover);
+    color: #ffffff;
+}
+
+/* ============================================
+   Single Post Template Styles
+   ============================================ */
+.spl-single-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.spl-single-header {
+    margin-bottom: 2rem;
+}
+
+.spl-single-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--spl-text-primary);
+    margin: 0 0 1rem 0;
+    line-height: 1.2;
+}
+
+@media (max-width: 768px) {
+    .spl-single-title {
+        font-size: 2rem;
+    }
+}
+
+.spl-single-brand {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color: var(--spl-primary-color);
+    color: #ffffff;
+    border-radius: 50px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.spl-single-brand:hover {
+    background-color: var(--spl-primary-hover);
+    color: #ffffff;
+}
+
+/* Main Content Grid */
+.spl-single-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+@media (max-width: 992px) {
+    .spl-single-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+/* Featured Image */
+.spl-single-featured-image {
+    position: sticky;
+    top: 2rem;
+}
+
+.spl-single-featured-image img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--spl-radius);
+    box-shadow: var(--spl-shadow-lg);
+}
+
+/* Technical Specifications Table */
+.spl-tech-specs {
+    background: var(--spl-card-bg);
+    border: 1px solid var(--spl-border-color);
+    border-radius: var(--spl-radius);
+    overflow: hidden;
+    box-shadow: var(--spl-shadow);
+}
+
+.spl-tech-specs h2 {
+    margin: 0;
+    padding: 1.5rem;
+    background-color: var(--spl-primary-color);
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.spl-tech-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.spl-tech-table tr {
+    border-bottom: 1px solid var(--spl-border-color);
+}
+
+.spl-tech-table tr:last-child {
+    border-bottom: none;
+}
+
+.spl-tech-table td {
+    padding: 1rem 1.5rem;
+    vertical-align: middle;
+}
+
+.spl-tech-table td:first-child {
+    font-weight: 600;
+    color: var(--spl-text-secondary);
+    width: 40%;
+}
+
+.spl-tech-table td:last-child {
+    color: var(--spl-text-primary);
+    font-weight: 500;
+}
+
+@media (max-width: 480px) {
+    .spl-tech-table td {
+        padding: 0.75rem 1rem;
+        display: block;
+        width: 100%;
+    }
+
+    .spl-tech-table td:first-child {
+        padding-bottom: 0.25rem;
+    }
+}
+
+/* Description */
+.spl-single-description {
+    background: var(--spl-card-bg);
+    border: 1px solid var(--spl-border-color);
+    border-radius: var(--spl-radius);
+    padding: 2rem;
+    box-shadow: var(--spl-shadow);
+}
+
+.spl-single-description h2 {
+    margin: 0 0 1rem 0;
+    font-size: 1.25rem;
+    color: var(--spl-text-primary);
+}
+
+.spl-single-description p {
+    color: var(--spl-text-secondary);
+    line-height: 1.7;
+}
+
+/* ============================================
+   Gallery Styles
+   ============================================ */
+.spl-gallery-section {
+    margin-top: 3rem;
+}
+
+.spl-gallery-section h2 {
+    font-size: 1.5rem;
+    color: var(--spl-text-primary);
+    margin: 0 0 1.5rem 0;
+    font-weight: 600;
+}
+
+.spl-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+@media (max-width: 768px) {
+    .spl-gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 0.75rem;
+    }
+}
+
+.spl-gallery-item {
+    position: relative;
+    border-radius: var(--spl-radius);
+    overflow: hidden;
+    cursor: pointer;
+    aspect-ratio: 1;
+    border: 1px solid var(--spl-border-color);
+    transition: var(--spl-transition);
+}
+
+.spl-gallery-item:hover {
+    transform: scale(1.03);
+    box-shadow: var(--spl-shadow-lg);
+}
+
+.spl-gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.spl-gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Lightbox Overlay */
+.spl-lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.spl-lightbox.active {
+    display: flex;
+}
+
+.spl-lightbox-content {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+}
+
+.spl-lightbox-content img {
+    max-width: 100%;
+    max-height: 90vh;
+    object-fit: contain;
+}
+
+.spl-lightbox-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: color 0.2s ease;
+}
+
+.spl-lightbox-close:hover {
+    color: var(--spl-primary-color);
+}
+
+.spl-lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #ffffff;
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 1rem;
+    transition: background-color 0.2s ease;
+}
+
+.spl-lightbox-nav:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.spl-lightbox-prev {
+    left: -60px;
+}
+
+.spl-lightbox-next {
+    right: -60px;
+}
+
+@media (max-width: 768px) {
+    .spl-lightbox-nav {
+        padding: 0.5rem;
+        font-size: 1.5rem;
+    }
+
+    .spl-lightbox-prev {
+        left: 10px;
+    }
+
+    .spl-lightbox-next {
+        right: 10px;
+    }
+}
+
+/* ============================================
+   Archive Page Styles
+   ============================================ */
+.spl-archive-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem 1rem;
+    background-color: var(--spl-card-bg);
+    border: 1px solid var(--spl-border-color);
+    border-radius: var(--spl-radius);
+    box-shadow: var(--spl-shadow);
+}
+
+.spl-archive-title {
+    font-size: 2rem;
+    color: var(--spl-text-primary);
+    margin: 0 0 0.5rem 0;
+}
+
+.spl-archive-description {
+    color: var(--spl-text-secondary);
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+.spl-text-center {
+    text-align: center;
+}
+
+.spl-mt-0 {
+    margin-top: 0;
+}
+
+.spl-mb-0 {
+    margin-bottom: 0;
+}
+
+.spl-hidden {
+    display: none;
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+@media print {
+    .spl-panel-link,
+    .spl-gallery-section,
+    .spl-lightbox {
+        display: none !important;
+    }
+
+    .spl-panel-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}
