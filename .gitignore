@@ -1,0 +1,36 @@
+```
+# WordPress/WooCommerce specific
+wp-content/plugins/solar-panel-listings/
+*.log
+*.tmp
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build artifacts
+dist/
+build/
+*.min.css
+*.min.js
+*.map
+
+# Environment
+.env
+.env.local
+*.env.*
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Cache
+.cache/
+*.cache
+```
